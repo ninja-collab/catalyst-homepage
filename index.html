@@ -338,7 +338,7 @@
   main>section,.site-footer{overflow-x:clip}
   .hero{position:relative;overflow:hidden}
   html.fm .prog-card.fm-done>img,html.fm .lead-card.fm-done img{animation:none}
-  .hero::before{content:"";position:absolute;z-index:0;width:420px;height:420px;right:-170px;top:-170px;border:1.5px dashed rgba(7,110,147,.35);border-radius:50%;pointer-events:none;animation:fmSpin 46s linear infinite}
+  .hero::before{content:"";position:absolute;z-index:0;width:420px;height:420px;right:-170px;top:-170px;border:1.5px dashed rgba(7,110,147,.16);border-radius:50%;pointer-events:none;animation:fmSpin 90s linear infinite}
   .hero-copy{position:relative;z-index:1}
   .about,.approach,.stories,.faq{background-image:radial-gradient(rgba(7,110,147,.07) 1.2px,transparent 1.3px);background-size:26px 26px}
   .eyebrow span{position:relative}
@@ -361,15 +361,37 @@
   html.fm .fm-right{transform:translateX(44px)}
   html.fm .fm-scale{transform:translateY(34px) scale(.96)}
   html.fm .fm-blur{transform:translateY(26px);filter:blur(8px)}
+  html.fm .fm-soft{transform:translateY(12px)}
   html.fm .fm-item.fm-in{animation:fmIn .95s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+  /* Hero reveal, kept subtle: gentle fade and rise, no tilt or blur */
+  html.fm .hero .wi{transform:translateY(.4em);opacity:0}
+  html.fm .hero.fm-in .wi{animation:fmWordSoft 1.15s cubic-bezier(.25,.46,.45,.94) both;animation-delay:calc(var(--i,0)*30ms + 100ms)}
+  html.fm .hero.fm-item.fm-in,html.fm .hero .fm-item.fm-in{animation-duration:1.2s;animation-timing-function:cubic-bezier(.25,.46,.45,.94)}
+  @keyframes fmWordSoft{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
   html.fm .fm-item.fm-done{opacity:1;transform:none;filter:none;animation:none;will-change:auto}
   html.fm header.fm-item{transform:translateY(-100%)}
   html.fm .prog-card.fm-in>img,html.fm .lead-card.fm-in img{animation:fmImg 1.15s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
   .join-path path{animation:fmMarch 1.6s linear infinite}
   .approach-card{transition:box-shadow .45s ease}
-  .approach-card.is-active{box-shadow:0 24px 48px -24px rgba(6,43,85,.35)}
+  .approach-card.is-active{box-shadow:0 8px 20px -12px rgba(6,43,85,.18)}
   .approach-ic{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
-  .approach-card.is-active .approach-ic{transform:scale(1.12) rotate(-6deg)}
+  .approach-card.is-active .approach-ic{transform:scale(1.05)}
+  /* Mobile scroll smoothness: sticky cards must not resize or repaint mid scroll.
+     svh stays fixed while the browser toolbar collapses (vh does not), the reveal
+     becomes opacity only (a transform on a sticky card jitters), the shadow is
+     constant instead of animated, and the dotted backdrop and header blur that
+     repaint over the moving cards are dropped. Desktop keeps all of it. */
+  @media(max-width:899px){
+    .approach{background-image:none}
+    header.solid{backdrop-filter:none}
+    .approach-cards{padding-bottom:64px;padding-bottom:8svh}
+    .approach-card{margin-bottom:240px;margin-bottom:30svh;transition:none;box-shadow:0 6px 16px -10px rgba(6,43,85,.18)}
+    .approach-card.is-active{box-shadow:0 6px 16px -10px rgba(6,43,85,.18)}
+    .approach-ic{transition:none}
+    .approach-card.is-active .approach-ic{transform:none}
+    html.fm .approach-card.fm-right{transform:none}
+    html.fm .fm-item,.btn,.wi{will-change:auto}
+  }
   .story-slide.slide-active .story-tag{animation:fmIn .7s cubic-bezier(.22,1,.36,1) both}
   .story-slide.slide-active .story-quote{animation:fmIn .8s cubic-bezier(.22,1,.36,1) .1s both}
   .story-slide.slide-active .story-who{animation:fmIn .8s cubic-bezier(.22,1,.36,1) .22s both}
@@ -382,15 +404,15 @@
   @keyframes fmMarch{to{stroke-dashoffset:-24}}
   @media (hover:hover) and (pointer:fine){
     .feel-grid li,.about-cards li,.prog-card,.lead-card,.guide,.join-steps li{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease,border-color .25s ease,background .25s ease}
-    .feel-grid li:hover,.about-cards li:hover,.join-steps li:hover{transform:translateY(-6px);box-shadow:0 22px 38px -22px rgba(6,43,85,.4)}
-    .prog-card:hover,.lead-card:hover,.guide:hover{box-shadow:0 28px 48px -26px rgba(6,43,85,.45)}
+    /* Calm hover for parents: a gentle 2px lift and a soft shadow only.
+       Cards never tilt or follow the cursor. */
+    .feel-grid li:hover,.about-cards li:hover,.join-steps li:hover{transform:translateY(-2px);box-shadow:0 6px 16px -10px rgba(6,43,85,.16)}
+    .prog-card:hover,.lead-card:hover,.guide:hover{box-shadow:0 8px 18px -12px rgba(6,43,85,.16)}
     .prog-card>img{transition:transform .8s cubic-bezier(.22,1,.36,1)}
-    .prog-card:hover>img{transform:scale(1.05)}
-    .feel-grid .ic,.about-cards .ic{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
-    .feel-grid li:hover .ic,.about-cards li:hover .ic{transform:scale(1.18) rotate(-7deg)}
+    .prog-card:hover>img{transform:scale(1.02)}
     .lead-card img{transition:transform .5s cubic-bezier(.22,1,.36,1)}
-    .lead-card:hover img{transform:scale(1.06)}
-    .btn:hover{box-shadow:0 14px 28px -14px rgba(6,43,85,.55)}
+    .lead-card:hover img{transform:scale(1.02)}
+    .btn:hover{box-shadow:0 4px 12px -8px rgba(6,43,85,.3)}
   }
   @media print{.rv,html.fm .fm-item,html.fm .wi{opacity:1 !important;transform:none !important;filter:none !important;animation:none !important}.fm-progress,.hero::before{display:none}header{position:absolute}.guide-panel,.faq-panel{grid-template-rows:1fr;visibility:visible}.guide-toggle,.faq-ic{display:none}.faq-intro{display:flex;flex-direction:column;align-items:flex-start;gap:16px;position:static}.faq-intro .faq-note{order:0;margin-top:0}.faq-list{order:0;margin-top:0}.guide{margin-top:0 !important;min-height:0}}
   @media (prefers-reduced-motion:reduce){
@@ -1013,17 +1035,27 @@
   var navIds = ['about','programs','approach','leadership','resources'];
 
   function menuIsOpen(){ return drawer.classList.contains('open'); }
+  var navSections = navIds.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var lastNavId = null;
   function onScroll(){
     header.classList.toggle('solid', window.scrollY > 20 || menuIsOpen());
-    var found = navIds.map(function(id){ return document.getElementById(id); }).filter(Boolean);
     var atEnd = window.scrollY > 20 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    var passed = found.filter(function(el){ return el.getBoundingClientRect().top <= window.innerHeight * .4; });
-    var active = (atEnd ? found[found.length-1] : passed[passed.length-1]);
+    var passed = navSections.filter(function(el){ return el.getBoundingClientRect().top <= window.innerHeight * .4; });
+    var active = (atEnd ? navSections[navSections.length-1] : passed[passed.length-1]);
     var activeId = active ? active.id : '';
-    document.querySelectorAll('[data-nav]').forEach(function(a){
+    if (activeId === lastNavId) return;
+    lastNavId = activeId;
+    navLinks.forEach(function(a){
       if (a.getAttribute('data-nav') === activeId) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
     });
+  }
+  /* Scroll work runs at most once per frame, never per scroll event */
+  var scrollQueued = false;
+  function queueScrollWork(){
+    if (scrollQueued) return; scrollQueued = true;
+    requestAnimationFrame(function(){ scrollQueued = false; onScroll(); updateApproach(); });
   }
   function setMenu(open){
     drawer.classList.toggle('open', open);
@@ -1047,7 +1079,7 @@
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
-  window.addEventListener('scroll', onScroll, { passive:true });
+  window.addEventListener('scroll', queueScrollWork, { passive:true });
   window.addEventListener('resize', function(){
     if (menuIsOpen() && window.innerWidth >= 1100) setMenu(false);
     onScroll(); revealInView();
@@ -1068,18 +1100,18 @@
       list.forEach(function(el, i){ el.classList.toggle('active', i === idx); });
     });
   }
+  var approachWide = window.matchMedia('(min-width:900px)');
   function updateApproach(){
     if (!approachCards.length || !approachMedia) return;
-    var limit = window.matchMedia('(min-width:900px)').matches
-      ? 280
-      : approachMedia.getBoundingClientRect().bottom + 70;
+    /* On mobile the media panel is hidden, so its rect is 0 and the active card
+       never advanced. Cards stick at 96 to 116px, so 124 marks the stuck card. */
+    var limit = approachWide.matches ? 280 : 124;
     var idx = 0;
     approachCards.forEach(function(card, i){
       if (card.getBoundingClientRect().top <= limit) idx = i;
     });
     setApproach(idx);
   }
-  window.addEventListener('scroll', updateApproach, { passive:true });
   window.addEventListener('resize', updateApproach);
   updateApproach();
 
@@ -1172,7 +1204,6 @@
 
   /* Framer Motion style engine: variants, stagger, whileInView, hover, parallax */
   var motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   function splitWords(el){
     if (!el || el.dataset.split) return;
     el.dataset.split = '1';
@@ -1228,9 +1259,11 @@
     splitWords(document.getElementById('heroHeading'));
     document.querySelectorAll('main h2').forEach(splitWords);
     var hero = document.querySelector('.hero');
-    hero.classList.add('fm-item','fm-blur'); fmItems.push(hero);
+    hero.classList.add('fm-item','fm-soft'); fmItems.push(hero);
     tag('#siteHeader','fm-up');
-    tag('.hero-copy > p','fm-up'); tag('.hero .actions .btn','fm-up');
+    tag('.hero-copy > p','fm-soft'); tag('.hero .actions .btn','fm-soft');
+    document.querySelector('.hero-copy > p').style.setProperty('--d','340ms');
+    document.querySelectorAll('.hero .actions .btn').forEach(function(btn,i){ btn.style.setProperty('--d',(480 + i * 60) + 'ms'); });
     tag('.feel .eyebrow, .programs .eyebrow, .join-head .eyebrow, .approach-head .eyebrow, .stories-head .eyebrow, .resources-head .eyebrow, .faq-intro .eyebrow, .cta-in .eyebrow','fm-left');
     tag('.feel-grid li','fm-scale'); tag('.about-copy > p:not(.eyebrow)','fm-up'); tag('.about-cards li','fm-right');
     tag('.prog-card','fm-scale'); tag('.join-steps li','fm-up'); tag('.join-cta','fm-scale');
@@ -1253,7 +1286,7 @@
         var max = document.documentElement.scrollHeight - window.innerHeight;
         progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ')';
         if (heroImg && window.scrollY < window.innerHeight * 1.2) {
-          heroImg.style.transform = 'translateY(' + (window.scrollY * .14) + 'px) scale(1.08)';
+          heroImg.style.transform = 'translateY(' + (window.scrollY * .05) + 'px) scale(1.08)';
         }
         if (ctaBg) {
           var r = ctaBg.parentElement.getBoundingClientRect();
@@ -1262,7 +1295,10 @@
             ctaBg.style.transform = 'translateY(' + ((p - .5) * 56) + 'px) scale(1.12)';
           }
         }
-        revealInView();
+        /* Reveals are handled by IntersectionObserver below. Re-measuring every
+           reveal item on every scroll frame forced layout and made sticky
+           cards shake on mobile, so only fall back to it without IO support. */
+        if (!('IntersectionObserver' in window)) revealInView();
       });
     }
     window.addEventListener('scroll', onMotionScroll, { passive:true });
@@ -1277,24 +1313,8 @@
     }
     requestAnimationFrame(function(){ revealEl(document.getElementById('siteHeader')); revealEl(hero); revealInView(); onMotionScroll(); });
     setTimeout(revealInView, 500);
-    if (finePointer) {
-      document.querySelectorAll('.prog-card,.lead-card,.guide,.feel-grid li,.about-cards li').forEach(function(card){
-        card.addEventListener('pointermove', function(e){
-          var r = card.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width - .5;
-          var y = (e.clientY - r.top) / r.height - .5;
-          card.style.transform = 'perspective(900px) translateY(-6px) rotateX(' + (-y * 5) + 'deg) rotateY(' + (x * 5) + 'deg)';
-        });
-        card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
-      });
-      document.querySelectorAll('.btn').forEach(function(btn){
-        btn.addEventListener('pointermove', function(e){
-          var r = btn.getBoundingClientRect();
-          btn.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .12) + 'px,' + ((e.clientY - r.top - r.height / 2) * .22) + 'px)';
-        });
-        btn.addEventListener('pointerleave', function(){ btn.style.transform = ''; });
-      });
-    }
+    /* No cursor tracking: cards and buttons stay still under the mouse.
+       This is a site for parents, so hover is a gentle lift in CSS only. */
   }
   window.addEventListener('beforeprint', function(){
     document.querySelectorAll('.fm-item, main h2').forEach(function(el){ el.classList.add('fm-in','fm-done'); });
